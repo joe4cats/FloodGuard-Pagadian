@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user role lens, assigned barangay, household emergency checklist, and drill registrations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Display name shown in reports and audit logs." },
+        "email": { "type": "string", "description": "Private user email visible only to the owner." },
+        "activeRole": { "type": "string", "enum": ["RESIDENT", "BARANGAY", "CDRRMO"] },
+        "homeBarangay": { "type": "string", "description": "Selected Pagadian City barangay." },
+        "checklistDone": { "type": "array", "description": "Completed household preparedness checklist item IDs." },
+        "registeredDrills": { "type": "array", "description": "Registered community drill IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "email", "activeRole", "homeBarangay", "checklistDone", "registeredDrills", "createdAt", "updatedAt"]
+    },
+    "Incident": {
+      "title": "Incident",
+      "description": "Geotagged flood or emergency incident report shared across Pagadian City agencies.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "userId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "category": { "type": "string", "enum": ["FLOOD", "STRANDED", "LANDSLIDE", "MEDICAL", "ROAD_OBSTRUCTION"] },
+        "severity": { "type": "string", "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"] },
+        "barangay": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "description": { "type": "string" },
+        "affectedCount": { "type": "integer" },
+        "vulnerableTags": { "type": "array" },
+        "photoLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "VERIFIED", "DISPATCHED", "ACKNOWLEDGED", "ARRIVED", "RESOLVED", "DUPLICATE"] },
+        "assignedUnitId": { "type": "string" },
+        "assignedUnitName": { "type": "string" },
+        "aiPriorityScore": { "type": "integer" },
+        "aiRationale": { "type": "string" },
+        "duplicateOfId": { "type": "string" },
+        "afterActionNote": { "type": "string" },
+        "verifiedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "userId", "reporterName", "category", "severity", "barangay", "latitude", "longitude", "description", "affectedCount", "vulnerableTags", "status", "aiPriorityScore", "createdAt", "updatedAt"]
+    },
+    "RescueUnit": {
+      "title": "RescueUnit",
+      "description": "Rescue vehicle, boat, ambulance, team, or equipment tracked for dispatch and maintenance.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "name": { "type": "string" },
+        "unitType": { "type": "string", "enum": ["BOAT", "AMBULANCE", "TRUCK", "TEAM", "EQUIPMENT"] },
+        "status": { "type": "string", "enum": ["AVAILABLE", "DISPATCHED", "MAINTENANCE"] },
+        "baseBarangay": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "personnelCount": { "type": "integer" },
+        "maintenanceNote": { "type": "string" },
+        "assignedIncidentId": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "name", "unitType", "status", "baseBarangay", "latitude", "longitude", "personnelCount", "maintenanceNote", "assignedIncidentId", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "DispatchRecord": {
+      "title": "DispatchRecord",
+      "description": "Lifecycle record linking a rescue unit dispatch to an incident.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "incidentId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "unitName": { "type": "string" },
+        "barangay": { "type": "string" },
+        "dispatchedByUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["DISPATCHED", "ACKNOWLEDGED", "ARRIVED", "COMPLETED"] },
+        "notes": { "type": "string" },
+        "dispatchedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "acknowledgedAt": { "type": "string", "format": "date-time" },
+        "arrivedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "incidentId", "unitId", "unitName", "barangay", "dispatchedByUid", "status", "notes", "dispatchedAt", "updatedAt"]
+    },
+    "EvacuationCenter": {
+      "title": "EvacuationCenter",
+      "description": "Designated Pagadian City evacuation center capacity, occupancy, and route status.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "name": { "type": "string" },
+        "barangay": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "capacity": { "type": "integer" },
+        "occupancy": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "NEAR_FULL", "FULL", "CLOSED"] },
+        "routeStatus": { "type": "string", "enum": ["PASSABLE", "CAUTION", "BLOCKED"] },
+        "suppliesNote": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "name", "barangay", "latitude", "longitude", "capacity", "occupancy", "status", "routeStatus", "suppliesNote", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "EvacueeRecord": {
+      "title": "EvacueeRecord",
+      "description": "Registered family and vulnerable-person entry inside an evacuation center.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "familyHeadName": { "type": "string" },
+        "centerId": { "type": "string" },
+        "barangay": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "vulnerabilities": { "type": "array" },
+        "specialNeeds": { "type": "string" },
+        "reunificationStatus": { "type": "string", "enum": ["SAFE_AT_CENTER", "SEEKING_FAMILY", "REUNITED"] },
+        "contactPhone": { "type": "string" },
+        "registeredByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "familyHeadName", "centerId", "barangay", "memberCount", "vulnerabilities", "specialNeeds", "reunificationStatus", "contactPhone", "registeredByUid", "createdAt", "updatedAt"]
+    },
+    "ReliefItem": {
+      "title": "ReliefItem",
+      "description": "Tracked relief supply item inventory and alert threshold.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["FOOD", "WATER", "HYGIENE", "MEDICAL", "SHELTER"] },
+        "unit": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "lastNote": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "name", "category", "unit", "quantity", "lowStockThreshold", "lastNote", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ReliefTransaction": {
+      "title": "ReliefTransaction",
+      "description": "Donation receipt, barangay request, or QR/code-verified household distribution.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "txType": { "type": "string", "enum": ["DONATION_IN", "REQUEST", "DISTRIBUTION"] },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "barangay": { "type": "string" },
+        "beneficiaryName": { "type": "string" },
+        "claimCode": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "COMPLETED"] },
+        "notes": { "type": "string" },
+        "processedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "txType", "itemId", "itemName", "barangay", "beneficiaryName", "claimCode", "quantity", "status", "notes", "processedByUid", "createdAt", "updatedAt"]
+    },
+    "EmergencyAlert": {
+      "title": "EmergencyAlert",
+      "description": "Barangay or city-wide official flood warning, evacuation, or road closure advisory.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "level": { "type": "string", "enum": ["PRE_WARNING", "EVACUATION", "RESCUE", "ROAD_CLOSURE", "ALL_CLEAR"] },
+        "scope": { "type": "string" },
+        "issuedByUid": { "type": "string" },
+        "issuedByName": { "type": "string" },
+        "acknowledgedByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "title", "message", "level", "scope", "issuedByUid", "issuedByName", "acknowledgedByUids", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only operational audit record for agency accountability.",
+      "type": "object",
+      "properties": {
+        "cityScope": { "type": "string", "enum": ["PAGADIAN"] },
+        "actorUid": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["RESIDENT", "BARANGAY", "CDRRMO"] },
+        "actionType": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cityScope", "actorUid", "actorRole", "actionType", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user settings, role lens, checklist state, and drill registrations."
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "Incident" },
+      "description": "Geotagged flood and emergency incident reports."
+    },
+    "/rescue_units/{unitId}": {
+      "schema": { "$ref": "RescueUnit" },
+      "description": "Rescue vehicles, boats, ambulances, teams, and equipment."
+    },
+    "/dispatches/{dispatchId}": {
+      "schema": { "$ref": "DispatchRecord" },
+      "description": "Dispatch assignment records linking units to incidents."
+    },
+    "/evacuation_centers/{centerId}": {
+      "schema": { "$ref": "EvacuationCenter" },
+      "description": "Evacuation centers across Pagadian City."
+    },
+    "/evacuees/{evacueeId}": {
+      "schema": { "$ref": "EvacueeRecord" },
+      "description": "Registered evacuee families and vulnerable individuals."
+    },
+    "/relief_items/{itemId}": {
+      "schema": { "$ref": "ReliefItem" },
+      "description": "Relief goods inventory stock levels."
+    },
+    "/relief_transactions/{txId}": {
+      "schema": { "$ref": "ReliefTransaction" },
+      "description": "Donations, barangay requests, and duplicate-guarded beneficiary distributions."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "EmergencyAlert" },
+      "description": "Official barangay and city-wide emergency alerts."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "Immutable append-only audit log entries."
+    }
+  }
+}

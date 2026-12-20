@@ -1,0 +1,6 @@
+{
+  "name": "FloodGuard Pagadian",
+  "description": "Multi-agency flood risk monitoring, incident reporting, rescue dispatch, evacuation, relief distribution, and AI risk-support platform for Pagadian City.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
